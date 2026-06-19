@@ -1,0 +1,504 @@
+{
+  "applications": [
+    {
+      "company": "LinkedIn",
+      "role": "Technical Program Manager",
+      "dateApplied": "2026-05-23",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Early TPM application."
+    },
+    {
+      "company": "Twilio",
+      "role": "Technical Program Manager - Remote",
+      "dateApplied": "2026-05-23",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Remote TPM target."
+    },
+    {
+      "company": "Twilio",
+      "role": "Technical Program Manager - Calgary",
+      "dateApplied": "2026-05-23",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Local TPM target."
+    },
+    {
+      "company": "Vena",
+      "role": "Technical Program Manager",
+      "dateApplied": "2026-05-23",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.0,
+      "contactedHiringManager": false,
+      "notes": "Canadian SaaS TPM target."
+    },
+    {
+      "company": "Affirm",
+      "role": "Technical Program Manager",
+      "dateApplied": "2026-05-23",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Competitive TPM role."
+    },
+    {
+      "company": "Microsoft",
+      "role": "Senior Product Manager",
+      "dateApplied": "2026-05-23",
+      "status": "Rejected",
+      "fitScore": 6.5,
+      "interviewOdds": 2.0,
+      "contactedHiringManager": false,
+      "notes": "Marked rejected/closed on 2026-06-16."
+    },
+    {
+      "company": "SMART Technologies",
+      "role": "Technical Program Manager",
+      "dateApplied": "2026-05-26",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Calgary/education technology fit."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Integrations Consultant",
+      "dateApplied": "2026-05-26",
+      "status": "Rejected",
+      "fitScore": 9.0,
+      "interviewOdds": 5.5,
+      "contactedHiringManager": false,
+      "notes": "Strong industrial SaaS fit, but marked unsuccessful."
+    },
+    {
+      "company": "Nulogy",
+      "role": "Program Manager",
+      "dateApplied": "2026-05-28",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Supply chain SaaS/program management fit."
+    },
+    {
+      "company": "Enverus",
+      "role": "Technical/Program Role",
+      "dateApplied": "2026-05-28",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Energy software/data fit."
+    },
+    {
+      "company": "Stripe",
+      "role": "Technical Program Manager, Extensibility Programs",
+      "dateApplied": "2026-05-29",
+      "status": "Rejected",
+      "fitScore": 7.0,
+      "interviewOdds": 2.5,
+      "contactedHiringManager": false,
+      "notes": "Rejected on 2026-06-04."
+    },
+    {
+      "company": "Samsara",
+      "role": "Sales Engineer, Mid-Market Western Canada",
+      "dateApplied": "2026-06-01",
+      "status": "Active",
+      "fitScore": 9.5,
+      "interviewOdds": 6.5,
+      "contactedHiringManager": false,
+      "notes": "One of the strongest fits. Industrial IoT, field/customer-facing technical role."
+    },
+    {
+      "company": "Vena",
+      "role": "Senior Product Manager",
+      "dateApplied": "2026-06-01",
+      "status": "Rejected",
+      "fitScore": 7.5,
+      "interviewOdds": 3.0,
+      "contactedHiringManager": false,
+      "notes": "Rejected on 2026-06-05."
+    },
+    {
+      "company": "NVIDIA",
+      "role": "Senior Product Manager",
+      "dateApplied": "2026-06-01",
+      "status": "Active",
+      "fitScore": 6.5,
+      "interviewOdds": 2.5,
+      "contactedHiringManager": false,
+      "notes": "High-reach product role."
+    },
+    {
+      "company": "Samsara",
+      "role": "Customer Success",
+      "dateApplied": "2026-06-02",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 5.0,
+      "contactedHiringManager": false,
+      "notes": "Strong company fit; role fit depends on customer success scope."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Principal Product Manager",
+      "dateApplied": "2026-06-02",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.0,
+      "contactedHiringManager": false,
+      "notes": "Strong company, but likely a reach due to senior product requirements."
+    },
+    {
+      "company": "Quantiphi",
+      "role": "Technical Program Manager",
+      "dateApplied": "2026-06-03",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 4.0,
+      "contactedHiringManager": false,
+      "notes": "AI/consulting TPM target."
+    },
+    {
+      "company": "Cognite",
+      "role": "Enterprise / Principal Field Engineer",
+      "dateApplied": "2026-06-03",
+      "status": "Active",
+      "fitScore": 9.5,
+      "interviewOdds": 6.0,
+      "contactedHiringManager": false,
+      "notes": "Excellent industrial SaaS fit."
+    },
+    {
+      "company": "Seeq",
+      "role": "Technical / Solutions Role",
+      "dateApplied": "2026-06-03",
+      "status": "Active",
+      "fitScore": 9.0,
+      "interviewOdds": 5.5,
+      "contactedHiringManager": false,
+      "notes": "Strong process/industrial analytics fit."
+    },
+    {
+      "company": "PointClickCare",
+      "role": "Senior Product Manager, Senior Living",
+      "dateApplied": "2026-06-03",
+      "status": "Active",
+      "fitScore": 7.0,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Product role; healthcare software angle through wife/PCC familiarity."
+    },
+    {
+      "company": "Affirm",
+      "role": "Staff Technical Program Manager",
+      "dateApplied": "2026-06-03",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Competitive staff-level TPM role."
+    },
+    {
+      "company": "BeyondTrust",
+      "role": "Senior Technical Program Manager",
+      "dateApplied": "2026-06-04",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Cybersecurity TPM role."
+    },
+    {
+      "company": "Guidewire",
+      "role": "Senior Project Manager",
+      "dateApplied": "2026-06-04",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 4.0,
+      "contactedHiringManager": false,
+      "notes": "Project/program management fit."
+    },
+    {
+      "company": "Cohere",
+      "role": "Technical Program Manager",
+      "dateApplied": "2026-06-04",
+      "status": "Active",
+      "fitScore": 7.0,
+      "interviewOdds": 3.0,
+      "contactedHiringManager": false,
+      "notes": "AI company; competitive TPM target."
+    },
+    {
+      "company": "Tanium",
+      "role": "Senior Technical Program Manager",
+      "dateApplied": "2026-06-04",
+      "status": "Rejected",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Marked rejected/unsuccessful."
+    },
+    {
+      "company": "Amazon",
+      "role": "Program Manager, Reliability Maintenance & Engineering",
+      "dateApplied": "2026-06-05",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Operations/program management role with industrial/logistics angle."
+    },
+    {
+      "company": "Stride Management",
+      "role": "Senior Program Manager",
+      "dateApplied": "2026-06-05",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 4.0,
+      "contactedHiringManager": false,
+      "notes": "Program management target."
+    },
+    {
+      "company": "Smarsh",
+      "role": "Solutions Engineer",
+      "dateApplied": "2026-06-05",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Solutions engineering fit."
+    },
+    {
+      "company": "Motorola Solutions",
+      "role": "Project Manager",
+      "dateApplied": "2026-06-05",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Technology + infrastructure/project delivery fit."
+    },
+    {
+      "company": "Tailscale",
+      "role": "Implementation Engineer",
+      "dateApplied": "2026-06-08",
+      "status": "Rejected",
+      "fitScore": 8.5,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Marked unsuccessful. Strong learning-role alignment."
+    },
+    {
+      "company": "Athennian",
+      "role": "Solutions Engineer",
+      "dateApplied": "2026-06-08",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Solutions engineering SaaS role."
+    },
+    {
+      "company": "Cognite",
+      "role": "Principal Value Engineer",
+      "dateApplied": "2026-06-10",
+      "status": "Active",
+      "fitScore": 9.3,
+      "interviewOdds": 6.5,
+      "contactedHiringManager": false,
+      "notes": "Top-tier fit. Industrial SaaS, value engineering, energy/process background."
+    },
+    {
+      "company": "Seeq",
+      "role": "Senior Solutions Consultant - Power",
+      "dateApplied": "2026-06-10",
+      "status": "Active",
+      "fitScore": 9.2,
+      "interviewOdds": 5.5,
+      "contactedHiringManager": false,
+      "notes": "Very strong industrial analytics fit."
+    },
+    {
+      "company": "Seeq",
+      "role": "Senior Solutions Consultant - CFM",
+      "dateApplied": "2026-06-10",
+      "status": "Active",
+      "fitScore": 8.8,
+      "interviewOdds": 5.5,
+      "contactedHiringManager": false,
+      "notes": "Strong solutions consulting fit."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Solutions Consultant",
+      "dateApplied": "2026-06-10",
+      "status": "Active",
+      "fitScore": 8.8,
+      "interviewOdds": 5.5,
+      "contactedHiringManager": false,
+      "notes": "Strong industrial SaaS fit."
+    },
+    {
+      "company": "Vena",
+      "role": "Product Adoption Lead",
+      "dateApplied": "2026-06-10",
+      "status": "Active",
+      "fitScore": 8.2,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Product adoption/customer-facing SaaS role."
+    },
+    {
+      "company": "Black & Veatch",
+      "role": "O&M Project Initiation Manager",
+      "dateApplied": "2026-06-10",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Engineering/project management fit."
+    },
+    {
+      "company": "Samsara",
+      "role": "Senior Program Manager, Sales Programs (Transformational)",
+      "dateApplied": "2026-06-11",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Samsara target; program role less direct than sales engineer."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Integrations Consultant",
+      "dateApplied": "2026-06-12",
+      "status": "Active",
+      "fitScore": 9.0,
+      "interviewOdds": 5.5,
+      "contactedHiringManager": false,
+      "notes": "Strong fit with APIs/integrations learning."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Senior Integrations Consultant",
+      "dateApplied": "2026-06-12",
+      "status": "Active",
+      "fitScore": 8.8,
+      "interviewOdds": 5.0,
+      "contactedHiringManager": false,
+      "notes": "Strong but more senior integrations role."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Enterprise Project Manager",
+      "dateApplied": "2026-06-12",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 5.0,
+      "contactedHiringManager": false,
+      "notes": "Good project/customer implementation fit."
+    },
+    {
+      "company": "MaintainX",
+      "role": "Engagement Manager",
+      "dateApplied": "2026-06-12",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 5.0,
+      "contactedHiringManager": false,
+      "notes": "Customer-facing implementation/engagement fit."
+    },
+    {
+      "company": "Autodesk",
+      "role": "Senior Manager, Technical Program Management",
+      "dateApplied": "2026-06-15",
+      "status": "Under Review",
+      "fitScore": 7.5,
+      "interviewOdds": 3.5,
+      "contactedHiringManager": false,
+      "notes": "Senior manager role; likely a reach but relevant TPM direction."
+    },
+    {
+      "company": "Cority",
+      "role": "Solutions Advisor",
+      "dateApplied": "2026-06-15",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 5.0,
+      "contactedHiringManager": false,
+      "notes": "Good industrial/EHS SaaS and solutions fit."
+    },
+    {
+      "company": "Mace",
+      "role": "Project Management / Project Manager",
+      "dateApplied": "2026-06-15",
+      "status": "Active",
+      "fitScore": 7.5,
+      "interviewOdds": 4.0,
+      "contactedHiringManager": false,
+      "notes": "Project delivery role outside pure SaaS path."
+    },
+    {
+      "company": "Tanium",
+      "role": "Solution Engineer",
+      "dateApplied": "2026-06-16",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Solutions engineering role; cybersecurity/software target."
+    },
+    {
+      "company": "Samsara",
+      "role": "Enterprise Field Sales Engineer",
+      "dateApplied": "2026-06-16",
+      "status": "Active",
+      "fitScore": 9.5,
+      "interviewOdds": 6.5,
+      "contactedHiringManager": false,
+      "notes": "One of the strongest applications. Industrial IoT + customer-facing engineering."
+    },
+    {
+      "company": "Vena",
+      "role": "Product Adoption Lead",
+      "dateApplied": "2026-06-18",
+      "status": "Active",
+      "fitScore": 8.2,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Applied again/confirmed on 2026-06-18."
+    },
+    {
+      "company": "IBM",
+      "role": "Customer Success Engineering AI Western Canada",
+      "dateApplied": "2026-06-18",
+      "status": "Active",
+      "fitScore": 8.5,
+      "interviewOdds": 5.0,
+      "contactedHiringManager": false,
+      "notes": "Good AI/customer success engineering fit."
+    },
+    {
+      "company": "Smarsh",
+      "role": "Solutions Engineer",
+      "dateApplied": "2026-06-18",
+      "status": "Active",
+      "fitScore": 8.0,
+      "interviewOdds": 4.5,
+      "contactedHiringManager": false,
+      "notes": "Solutions engineering application confirmed on 2026-06-18."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4d;
+      --text: #e7ecf3;
+      --muted: #8b9cb3;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header { margin-bottom: 2rem; }
+
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.25rem; }
+
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .stat-value { font-size: 1.75rem; font-weight: 700; color: var(--accent); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    input, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    input { flex: 1; min-width: 200px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(59, 130, 246, 0.05); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-Active { background: rgba(59, 130, 246, 0.2); color: var(--accent); }
+    .status-Under\ Review { background: rgba(234, 179, 8, 0.2); color: var(--yellow); }
+    .status-Rejected { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+
+    .fit-high { color: var(--green); font-weight: 600; }
+    .fit-mid { color: var(--yellow); }
+
+    .empty { text-align: center; padding: 3rem; color: var(--muted); }
+
+    .footer {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Job Application Tracker</h1>
+    <p class="subtitle">Sorted by date · newest first</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Search company, role, notes…">
+    <select id="statusFilter">
+      <option value="">All statuses</option>
+      <option value="Active">Active</option>
+      <option value="Under Review">Under Review</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Applied</th>
+        <th>Status</th>
+        <th>Fit</th>
+        <th>Odds</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="footer">
+    Data from <code>Resume Data.txt</code>. After editing, run
+    <code>python serve.py</code> to refresh this page.
+  </div>
+
+  <script>
+    const applications = [{"company": "LinkedIn", "role": "Technical Program Manager", "dateApplied": "2026-05-23", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Early TPM application."}, {"company": "Twilio", "role": "Technical Program Manager - Remote", "dateApplied": "2026-05-23", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Remote TPM target."}, {"company": "Twilio", "role": "Technical Program Manager - Calgary", "dateApplied": "2026-05-23", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Local TPM target."}, {"company": "Vena", "role": "Technical Program Manager", "dateApplied": "2026-05-23", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.0, "contactedHiringManager": false, "notes": "Canadian SaaS TPM target."}, {"company": "Affirm", "role": "Technical Program Manager", "dateApplied": "2026-05-23", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Competitive TPM role."}, {"company": "Microsoft", "role": "Senior Product Manager", "dateApplied": "2026-05-23", "status": "Rejected", "fitScore": 6.5, "interviewOdds": 2.0, "contactedHiringManager": false, "notes": "Marked rejected/closed on 2026-06-16."}, {"company": "SMART Technologies", "role": "Technical Program Manager", "dateApplied": "2026-05-26", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Calgary/education technology fit."}, {"company": "MaintainX", "role": "Integrations Consultant", "dateApplied": "2026-05-26", "status": "Rejected", "fitScore": 9.0, "interviewOdds": 5.5, "contactedHiringManager": false, "notes": "Strong industrial SaaS fit, but marked unsuccessful."}, {"company": "Nulogy", "role": "Program Manager", "dateApplied": "2026-05-28", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Supply chain SaaS/program management fit."}, {"company": "Enverus", "role": "Technical/Program Role", "dateApplied": "2026-05-28", "status": "Active", "fitScore": 8.5, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Energy software/data fit."}, {"company": "Stripe", "role": "Technical Program Manager, Extensibility Programs", "dateApplied": "2026-05-29", "status": "Rejected", "fitScore": 7.0, "interviewOdds": 2.5, "contactedHiringManager": false, "notes": "Rejected on 2026-06-04."}, {"company": "Samsara", "role": "Sales Engineer, Mid-Market Western Canada", "dateApplied": "2026-06-01", "status": "Active", "fitScore": 9.5, "interviewOdds": 6.5, "contactedHiringManager": false, "notes": "One of the strongest fits. Industrial IoT, field/customer-facing technical role."}, {"company": "Vena", "role": "Senior Product Manager", "dateApplied": "2026-06-01", "status": "Rejected", "fitScore": 7.5, "interviewOdds": 3.0, "contactedHiringManager": false, "notes": "Rejected on 2026-06-05."}, {"company": "NVIDIA", "role": "Senior Product Manager", "dateApplied": "2026-06-01", "status": "Active", "fitScore": 6.5, "interviewOdds": 2.5, "contactedHiringManager": false, "notes": "High-reach product role."}, {"company": "Samsara", "role": "Customer Success", "dateApplied": "2026-06-02", "status": "Active", "fitScore": 8.5, "interviewOdds": 5.0, "contactedHiringManager": false, "notes": "Strong company fit; role fit depends on customer success scope."}, {"company": "MaintainX", "role": "Principal Product Manager", "dateApplied": "2026-06-02", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.0, "contactedHiringManager": false, "notes": "Strong company, but likely a reach due to senior product requirements."}, {"company": "Quantiphi", "role": "Technical Program Manager", "dateApplied": "2026-06-03", "status": "Active", "fitScore": 7.5, "interviewOdds": 4.0, "contactedHiringManager": false, "notes": "AI/consulting TPM target."}, {"company": "Cognite", "role": "Enterprise / Principal Field Engineer", "dateApplied": "2026-06-03", "status": "Active", "fitScore": 9.5, "interviewOdds": 6.0, "contactedHiringManager": false, "notes": "Excellent industrial SaaS fit."}, {"company": "Seeq", "role": "Technical / Solutions Role", "dateApplied": "2026-06-03", "status": "Active", "fitScore": 9.0, "interviewOdds": 5.5, "contactedHiringManager": false, "notes": "Strong process/industrial analytics fit."}, {"company": "PointClickCare", "role": "Senior Product Manager, Senior Living", "dateApplied": "2026-06-03", "status": "Active", "fitScore": 7.0, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Product role; healthcare software angle through wife/PCC familiarity."}, {"company": "Affirm", "role": "Staff Technical Program Manager", "dateApplied": "2026-06-03", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Competitive staff-level TPM role."}, {"company": "BeyondTrust", "role": "Senior Technical Program Manager", "dateApplied": "2026-06-04", "status": "Active", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Cybersecurity TPM role."}, {"company": "Guidewire", "role": "Senior Project Manager", "dateApplied": "2026-06-04", "status": "Active", "fitScore": 7.5, "interviewOdds": 4.0, "contactedHiringManager": false, "notes": "Project/program management fit."}, {"company": "Cohere", "role": "Technical Program Manager", "dateApplied": "2026-06-04", "status": "Active", "fitScore": 7.0, "interviewOdds": 3.0, "contactedHiringManager": false, "notes": "AI company; competitive TPM target."}, {"company": "Tanium", "role": "Senior Technical Program Manager", "dateApplied": "2026-06-04", "status": "Rejected", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Marked rejected/unsuccessful."}, {"company": "Amazon", "role": "Program Manager, Reliability Maintenance & Engineering", "dateApplied": "2026-06-05", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Operations/program management role with industrial/logistics angle."}, {"company": "Stride Management", "role": "Senior Program Manager", "dateApplied": "2026-06-05", "status": "Active", "fitScore": 7.5, "interviewOdds": 4.0, "contactedHiringManager": false, "notes": "Program management target."}, {"company": "Smarsh", "role": "Solutions Engineer", "dateApplied": "2026-06-05", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Solutions engineering fit."}, {"company": "Motorola Solutions", "role": "Project Manager", "dateApplied": "2026-06-05", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Technology + infrastructure/project delivery fit."}, {"company": "Tailscale", "role": "Implementation Engineer", "dateApplied": "2026-06-08", "status": "Rejected", "fitScore": 8.5, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Marked unsuccessful. Strong learning-role alignment."}, {"company": "Athennian", "role": "Solutions Engineer", "dateApplied": "2026-06-08", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Solutions engineering SaaS role."}, {"company": "Cognite", "role": "Principal Value Engineer", "dateApplied": "2026-06-10", "status": "Active", "fitScore": 9.3, "interviewOdds": 6.5, "contactedHiringManager": false, "notes": "Top-tier fit. Industrial SaaS, value engineering, energy/process background."}, {"company": "Seeq", "role": "Senior Solutions Consultant - Power", "dateApplied": "2026-06-10", "status": "Active", "fitScore": 9.2, "interviewOdds": 5.5, "contactedHiringManager": false, "notes": "Very strong industrial analytics fit."}, {"company": "Seeq", "role": "Senior Solutions Consultant - CFM", "dateApplied": "2026-06-10", "status": "Active", "fitScore": 8.8, "interviewOdds": 5.5, "contactedHiringManager": false, "notes": "Strong solutions consulting fit."}, {"company": "MaintainX", "role": "Solutions Consultant", "dateApplied": "2026-06-10", "status": "Active", "fitScore": 8.8, "interviewOdds": 5.5, "contactedHiringManager": false, "notes": "Strong industrial SaaS fit."}, {"company": "Vena", "role": "Product Adoption Lead", "dateApplied": "2026-06-10", "status": "Active", "fitScore": 8.2, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Product adoption/customer-facing SaaS role."}, {"company": "Black & Veatch", "role": "O&M Project Initiation Manager", "dateApplied": "2026-06-10", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Engineering/project management fit."}, {"company": "Samsara", "role": "Senior Program Manager, Sales Programs (Transformational)", "dateApplied": "2026-06-11", "status": "Active", "fitScore": 8.5, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Samsara target; program role less direct than sales engineer."}, {"company": "MaintainX", "role": "Integrations Consultant", "dateApplied": "2026-06-12", "status": "Active", "fitScore": 9.0, "interviewOdds": 5.5, "contactedHiringManager": false, "notes": "Strong fit with APIs/integrations learning."}, {"company": "MaintainX", "role": "Senior Integrations Consultant", "dateApplied": "2026-06-12", "status": "Active", "fitScore": 8.8, "interviewOdds": 5.0, "contactedHiringManager": false, "notes": "Strong but more senior integrations role."}, {"company": "MaintainX", "role": "Enterprise Project Manager", "dateApplied": "2026-06-12", "status": "Active", "fitScore": 8.5, "interviewOdds": 5.0, "contactedHiringManager": false, "notes": "Good project/customer implementation fit."}, {"company": "MaintainX", "role": "Engagement Manager", "dateApplied": "2026-06-12", "status": "Active", "fitScore": 8.5, "interviewOdds": 5.0, "contactedHiringManager": false, "notes": "Customer-facing implementation/engagement fit."}, {"company": "Autodesk", "role": "Senior Manager, Technical Program Management", "dateApplied": "2026-06-15", "status": "Under Review", "fitScore": 7.5, "interviewOdds": 3.5, "contactedHiringManager": false, "notes": "Senior manager role; likely a reach but relevant TPM direction."}, {"company": "Cority", "role": "Solutions Advisor", "dateApplied": "2026-06-15", "status": "Active", "fitScore": 8.5, "interviewOdds": 5.0, "contactedHiringManager": false, "notes": "Good industrial/EHS SaaS and solutions fit."}, {"company": "Mace", "role": "Project Management / Project Manager", "dateApplied": "2026-06-15", "status": "Active", "fitScore": 7.5, "interviewOdds": 4.0, "contactedHiringManager": false, "notes": "Project delivery role outside pure SaaS path."}, {"company": "Tanium", "role": "Solution Engineer", "dateApplied": "2026-06-16", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Solutions engineering role; cybersecurity/software target."}, {"company": "Samsara", "role": "Enterprise Field Sales Engineer", "dateApplied": "2026-06-16", "status": "Active", "fitScore": 9.5, "interviewOdds": 6.5, "contactedHiringManager": false, "notes": "One of the strongest applications. Industrial IoT + customer-facing engineering."}, {"company": "Vena", "role": "Product Adoption Lead", "dateApplied": "2026-06-18", "status": "Active", "fitScore": 8.2, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Applied again/confirmed on 2026-06-18."}, {"company": "IBM", "role": "Customer Success Engineering AI Western Canada", "dateApplied": "2026-06-18", "status": "Active", "fitScore": 8.5, "interviewOdds": 5.0, "contactedHiringManager": false, "notes": "Good AI/customer success engineering fit."}, {"company": "Smarsh", "role": "Solutions Engineer", "dateApplied": "2026-06-18", "status": "Active", "fitScore": 8.0, "interviewOdds": 4.5, "contactedHiringManager": false, "notes": "Solutions engineering application confirmed on 2026-06-18."}];
+
+    function fitClass(score) {
+      if (score == null) return "";
+      if (score >= 8) return "fit-high";
+      if (score >= 6.5) return "fit-mid";
+      return "";
+    }
+
+    function render() {
+      const search = document.getElementById("search").value.toLowerCase();
+      const statusFilter = document.getElementById("statusFilter").value;
+
+      const filtered = applications
+        .filter((a) => !statusFilter || a.status === statusFilter)
+        .filter((a) => {
+          if (!search) return true;
+          return [a.company, a.role, a.notes].join(" ").toLowerCase().includes(search);
+        })
+        .sort((a, b) => (b.dateApplied || "").localeCompare(a.dateApplied || ""));
+
+      const counts = {};
+      applications.forEach((a) => { counts[a.status] = (counts[a.status] || 0) + 1; });
+
+      document.getElementById("stats").innerHTML = [
+        { label: "Total", value: applications.length },
+        { label: "Active", value: counts["Active"] || 0 },
+        { label: "Under Review", value: counts["Under Review"] || 0 },
+        { label: "Rejected", value: counts["Rejected"] || 0 },
+        { label: "High Fit (8+)", value: applications.filter((a) => (a.fitScore || 0) >= 8).length },
+      ].map((s) => `
+        <div class="stat">
+          <div class="stat-value">${s.value}</div>
+          <div class="stat-label">${s.label}</div>
+        </div>
+      `).join("");
+
+      const tbody = document.getElementById("tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">No applications match.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((a) => {
+        const statusClass = "status-" + (a.status || "").replace(/ /g, "\ ");
+        return `
+          <tr>
+            <td><strong>${esc(a.company)}</strong></td>
+            <td>${esc(a.role)}</td>
+            <td>${esc(a.dateApplied || "—")}</td>
+            <td><span class="badge ${statusClass}">${esc(a.status)}</span></td>
+            <td class="${fitClass(a.fitScore)}">${a.fitScore != null ? a.fitScore.toFixed(1) : "—"}</td>
+            <td>${a.interviewOdds != null ? a.interviewOdds.toFixed(1) : "—"}</td>
+            <td>${esc(a.notes || "")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function esc(str) {
+      const d = document.createElement("div");
+      d.textContent = str || "";
+      return d.innerHTML;
+    }
+
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("statusFilter").addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
